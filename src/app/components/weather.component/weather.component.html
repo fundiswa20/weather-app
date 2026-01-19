@@ -1,0 +1,83 @@
+<div class="page">
+  <div class="shell">
+    <header>
+      <div class="brand">
+      <h1>Weather App</h1>
+      <p>Search a city and get the current weather information.</p>
+      </div>
+
+      <form class = "search" (ngSubmit)="searchWeather()" autocomplete="off">
+        <label class="sr-only" for ="city">City</label>
+        <div class="searchBar">
+          <span class = "searchIcon">&#128269;</span>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            placeholder="Type a city... (e.g Durban)"
+            [(ngModel)]="city"
+          />
+          <button type="submit" [disabled]="loading">
+            {{ loading ? 'Loading...' : 'Search' }}
+          </button>
+        </div>
+      </form>
+    </header>
+
+    <main class="content">
+      <!--Loading State-->
+      <section class = "card loading" *ngIf = "loading && !errorMessage">
+
+        <div class="loadingTop">
+
+          <div class="bubbles" aria-hidden="true">
+
+            <span></span><span></span>
+          </div>
+          <h2>Fetching weather data....</h2>
+          <p>Warming up the clouds for <strong>{{city}}</strong>! </p>
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <section class="card empty" *ngIf="errorMessage">
+
+        <div class="errorRow">
+
+          <div>
+            <h2>Ooopsie!</h2>
+            <p>{{errorMessage}}</p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Weather Details -->
+      <section class="card" *ngIf="!loading && !errorMessage && weather">
+        <div class="topRow">
+          <div class="place">
+            <h2>{{ weather.location }}</h2>
+            <p class="sub">
+              Last updated: {{ weather.lastUpdated | date:'shortTime' }}
+            </p>
+          </div>
+          <div class="badge">
+            <h2>Condition:{{weather.description}}</h2>
+          </div>
+          <div >
+            <li>
+              Temperature: {{ weather.temperature }}°C
+            </li>
+            <li>
+              Wind Speed: {{weather.windspeed}} km/h
+            </li>
+
+          </div>
+        </div>
+        <div>
+
+        </div>
+      </section>
+    </main>
+</div>
+</div>
